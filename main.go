@@ -51,10 +51,6 @@ func main() {
 		os.Exit(1)
 	}
 	repos, err := fetchRepos(os.Args[1])
-	defer analyze(repos)
-	if len(os.Args) > 2 && os.Args[2] == "--cv" {
-		defer cvBullets(repos)
-	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "error:", err)
 		os.Exit(1)
@@ -65,6 +61,10 @@ func main() {
 		}
 		fmt.Printf("%-24s %-12s %d stars  pushed %s\n",
 			r.Name, r.Language, r.Stars, r.PushedAt.Format("2006-01-02"))
+	}
+	analyze(repos)
+	if len(os.Args) > 2 && os.Args[2] == "--cv" {
+		cvBullets(repos)
 	}
 }
 
