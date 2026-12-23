@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"os"
 	"sort"
+	"strings"
 	"time"
 )
 
@@ -51,6 +52,9 @@ func main() {
 	}
 	repos, err := fetchRepos(os.Args[1])
 	defer analyze(repos)
+	if len(os.Args) > 2 && os.Args[2] == "--cv" {
+		defer cvBullets(repos)
+	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "error:", err)
 		os.Exit(1)
@@ -97,4 +101,54 @@ func analyze(repos []Repo) {
 func score(r Repo) float64 {
 	days := time.Since(r.PushedAt).Hours() / 24
 	return float64(r.Stars)*10 + 5/(days+1)
+}
+
+func cvBullets(repos []Repo) {
+	langs := map[string]int{}
+	var own []Repo
+	stars := 0
+	for _, r := range repos {
+		if r.Fork {
+			continue
+		}
+		own = append(own, r)
+		stars += r.Stars
+		if r.Language != "" {
+			langs[r.Language]++
+		}
+	}
+	sort.Slice(own, func(i, j int) bool { return score(own[i]) > score(own[j]) })
+
+	type kv struct {
+		k string
+		v int
+	}
+	var ls []kv
+	for k, v := range langs {
+		ls = append(ls, kv{k, v})
+	}
+	sort.Slice(ls, func(i, j int) bool { return ls[i].v > ls[j].v })
+
+	fmt.Println("\nCV bullets:")
+	fmt.Printf("- Built and shipped %d public projects on GitHub, earning %d stars in total.\n", len(own), stars)
+	if len(ls) > 0 {
+		names := []string{}
+		for i, l := range ls {
+			if i == 3 {
+				break
+			}
+			names = append(names, l.k)
+		}
+		fmt.Printf("- Primary languages: %s.\n", strings.Join(names, ", "))
+	}
+	if len(own) > 0 {
+		fmt.Printf("- Top project: %s (%s, %d stars).\n", own[0].Name, own[0].Language, own[0].Stars)
+	}
+	recent := 0
+	for _, r := range own {
+		if time.Since(r.PushedAt).Hours() < 24*90 {
+			recent++
+		}
+	}
+	fmt.Printf("- Active recently: %d projects updated in the last 90 days.\n", recent)
 }
