@@ -82,8 +82,18 @@ func analyze(repos []Repo) {
 	}
 
 	fmt.Println("\nLanguages (by repo count):")
-	for l, n := range langs {
-		fmt.Printf("  %-12s %d\n", l, n)
+	names := make([]string, 0, len(langs))
+	for l := range langs {
+		names = append(names, l)
+	}
+	sort.Slice(names, func(i, j int) bool {
+		if langs[names[i]] != langs[names[j]] {
+			return langs[names[i]] > langs[names[j]]
+		}
+		return names[i] < names[j]
+	})
+	for _, l := range names {
+		fmt.Printf("  %-12s %d\n", l, langs[l])
 	}
 
 	sort.Slice(own, func(i, j int) bool {
