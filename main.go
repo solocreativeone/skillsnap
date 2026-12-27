@@ -45,28 +45,6 @@ func fetchRepos(user string) ([]Repo, error) {
 	return repos, nil
 }
 
-func main() {
-	if len(os.Args) < 2 {
-		fmt.Println("usage: skillsnap <github-username>")
-		os.Exit(1)
-	}
-	repos, err := fetchRepos(os.Args[1])
-	if err != nil {
-		fmt.Fprintln(os.Stderr, "error:", err)
-		os.Exit(1)
-	}
-	for _, r := range repos {
-		if r.Fork {
-			continue
-		}
-		fmt.Printf("%-24s %-12s %d stars  pushed %s\n",
-			r.Name, r.Language, r.Stars, r.PushedAt.Format("2006-01-02"))
-	}
-	analyze(repos)
-	if len(os.Args) > 2 && os.Args[2] == "--cv" {
-		cvBullets(repos)
-	}
-}
 
 func analyze(repos []Repo) {
 	langs := map[string]int{}

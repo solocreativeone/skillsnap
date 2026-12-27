@@ -59,7 +59,7 @@ Projects are scored mostly by stars, with recency as a small tiebreaker. Forks a
 ## Roadmap
 
 - [x] Sorted language output
-- [ ] Proper flag parsing (`--format md|json`)
+- [x] Proper flag parsing (`--format md|json`)
 - [ ] Language share by code size, not repo count
 - [ ] Prebuilt release binaries
 
