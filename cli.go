@@ -28,7 +28,6 @@ type Summary struct {
 	Languages        []LangCount `json:"languages"`
 	TopProjects      []TopRepo   `json:"top_projects"`
 	LanguageShare    []LangShare `json:"language_share"`
-	LanguageShare    []LangShare `json:"language_share"`
 }
 
 func buildSummary(user string, repos []Repo) Summary {
