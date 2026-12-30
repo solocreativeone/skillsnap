@@ -60,7 +60,7 @@ Projects are scored mostly by stars, with recency as a small tiebreaker. Forks a
 
 - [x] Sorted language output
 - [x] Proper flag parsing (`--format md|json`)
-- [ ] Language share by code size, not repo count
+- [x] Language share by code size (md and json)
 - [ ] Prebuilt release binaries
 
 ## License

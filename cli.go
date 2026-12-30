@@ -27,6 +27,8 @@ type Summary struct {
 	ActiveLast90Days int         `json:"active_last_90_days"`
 	Languages        []LangCount `json:"languages"`
 	TopProjects      []TopRepo   `json:"top_projects"`
+	LanguageShare    []LangShare `json:"language_share"`
+	LanguageShare    []LangShare `json:"language_share"`
 }
 
 func buildSummary(user string, repos []Repo) Summary {
@@ -75,6 +77,8 @@ func renderMD(s Summary) {
 	for _, l := range s.Languages {
 		fmt.Printf("| %s | %d |\n", l.Name, l.Repos)
 	}
+	renderShareMD(s)
+	renderShareMD(s)
 	fmt.Print("\n## Top projects\n\n")
 	for i, r := range s.TopProjects {
 		fmt.Printf("%d. **%s** (%s, %d stars)\n", i+1, r.Name, r.Language, r.Stars)
@@ -103,9 +107,9 @@ func main() {
 	case "json":
 		enc := json.NewEncoder(os.Stdout)
 		enc.SetIndent("", "  ")
-		enc.Encode(buildSummary(user, repos))
+		enc.Encode(withShare(user, repos))
 	case "md":
-		renderMD(buildSummary(user, repos))
+		renderMD(withShare(user, repos))
 	case "text":
 		for _, r := range repos {
 			if r.Fork {
