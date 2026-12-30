@@ -77,7 +77,6 @@ func renderMD(s Summary) {
 		fmt.Printf("| %s | %d |\n", l.Name, l.Repos)
 	}
 	renderShareMD(s)
-	renderShareMD(s)
 	fmt.Print("\n## Top projects\n\n")
 	for i, r := range s.TopProjects {
 		fmt.Printf("%d. **%s** (%s, %d stars)\n", i+1, r.Name, r.Language, r.Stars)
