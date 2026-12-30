@@ -45,7 +45,6 @@ func fetchRepos(user string) ([]Repo, error) {
 	return repos, nil
 }
 
-
 func analyze(repos []Repo) {
 	langs := map[string]int{}
 	var own []Repo
